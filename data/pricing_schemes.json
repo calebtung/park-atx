@@ -1,0 +1,145 @@
+{
+ "generated_from": "City of Austin parking zones/pay areas (ArcGIS), legacy parking inventory RATE field, City paid-parking page, Oct-Dec 2026 pay-station transactions, 2025 ParkATX app transactions; Zilker rate from Austin Parks & Recreation Zilker page.",
+ "fees": {
+  "pay_station_card_fee": 0.5,
+  "parkatx_app_wallet_fee": 0.3,
+  "parkatx_app_nonwallet_fee": 0.4,
+  "coins": "base rate, no fee"
+ },
+ "progressive_schedule": {
+  "1h": 2.0,
+  "2h": 4.0,
+  "3h": 7.0,
+  "4h": 10.5,
+  "5h": 14.5,
+  "6h": 19.0,
+  "7h": 24.0,
+  "8h": 29.0,
+  "9h": 34.0,
+  "10h": 39.0
+ },
+ "schemes": {
+  "progressive": {
+   "name": "Standard progressive (on-street)",
+   "short_label": "$2/hr progressive",
+   "description": "City progressive rate (effective Sept 1, 2020): hour 1 $2.00, hour 2 $2.00, hour 3 $3.00, hour 4 $3.50, hour 5 $4.00, hour 6 $4.50, hours 7-10 $5.00 each; 10-hour max session $39.00. Partial hours prorated. Rates shown are base rates. Pay-station credit-card payments add a $0.50 processing fee; the Park ATX app adds a $0.30 (wallet) or $0.40 (non-wallet) convenience fee. Oct-Dec 2026 pay-station data: coins ~$2.00 and card ~$2.50 for a 1-hour session; card ~$4.50 and coins ~$4.00 for 2 hours.",
+   "hours_summary": "Varies by area (see each zone's hours)",
+   "color": "#0072B2",
+   "zone_count": 1707,
+   "total_spaces": 10881,
+   "locations": {
+    "Downtown (Core)": 637,
+    "West Campus": 137,
+    "Non-Core": 350,
+    "South Congress": 265,
+    "East Austin": 149,
+    "Colorado River": 12,
+    "Mueller": 85,
+    "Austin High / SFA Dr": 4,
+    "South Austin (Toomey)": 24,
+    "Dawson's Lot (Dougherty Arts)": 4,
+    "Rainey Street": 27,
+    "Walsh Landing (street)": 9,
+    "Woods of Westlake": 4
+   }
+  },
+  "flat_2hr": {
+   "name": "Flat $2/hour lots (Butler Shores / Butler Park Lot, MoPac Lot)",
+   "short_label": "$2/hr flat",
+   "description": "Flat $2.00 per hour (no progressive increase). City page lists MoPac Lot at $2/hr; Butler Shores and MoPac Oct-Dec 2026 transactions rise $2 per hour (e.g. 2 h = $4, 3 h = $6). First hour is charged as a $2 minimum. Rates shown are base rates. Pay-station credit-card payments add a $0.50 processing fee; the Park ATX app adds a $0.30 (wallet) or $0.40 (non-wallet) convenience fee.",
+   "hours_summary": "Butler Shores: Mon-Fri 8AM-4PM; MoPac Lot: listed Mon-Fri 8AM-6PM in zone data (City page: Mon-Sun 8AM-8PM)",
+   "color": "#009E73",
+   "zone_count": 15,
+   "total_spaces": 287,
+   "locations": {
+    "Butler Shores (Butler Park Lot)": 8,
+    "MoPac Lot": 7
+   }
+  },
+  "macc_lot": {
+   "name": "MACC (Mexican American Cultural Center) Lot",
+   "short_label": "$2/hr day, $5 flat evening",
+   "description": "$2 per hour 8AM-6PM; $5 flat rate 6PM-3AM (City page and legacy inventory). Oct-Dec 2026 transactions show $2 for 1 h daytime and $5 for evening stays up to ~9 h. Rates shown are base rates. Pay-station credit-card payments add a $0.50 processing fee; the Park ATX app adds a $0.30 (wallet) or $0.40 (non-wallet) convenience fee.",
+   "hours_summary": "Mon-Sat 8AM-3AM",
+   "color": "#E69F00",
+   "zone_count": 17,
+   "total_spaces": 118,
+   "locations": {
+    "MACC Lot": 17
+   }
+  },
+  "zilker_seasonal": {
+   "name": "Zilker Park seasonal weekend/holiday",
+   "short_label": "$3/hr seasonal weekends",
+   "description": "Austin Parks & Recreation (Zilker page, Dec 2026): $3 per hour per vehicle on Saturdays, Sundays and official holidays from the first Saturday of Spring Break through Labor Day; free otherwise. Older legacy inventory listed Zilker lots as '$5 Flat' (outdated).",
+   "hours_summary": "Zone data: mostly Sat-Sun 5AM-10PM (Azie Morton Rd and Disc Golf Lot listed Mon-Sun All Day); paid only in season",
+   "color": "#CC79A7",
+   "zone_count": 67,
+   "total_spaces": 962,
+   "locations": {
+    "Zilker Park": 67
+   }
+  },
+  "ih35_nightly": {
+   "name": "I-35 Parking Lot nightly flat",
+   "short_label": "$7/$8 per night",
+   "description": "$7 per night Monday-Thursday, $8 per night Friday-Saturday, free Sunday (City page). 2025 ParkATX app transactions: $7.30/$7.40 and $8.30/$8.40 (incl. $0.30/$0.40 app fee). Primarily mobile pay.",
+   "hours_summary": "Mon-Sat 7PM-3AM",
+   "color": "#D55E00",
+   "zone_count": 1,
+   "total_spaces": 210,
+   "locations": {
+    "I-35 Parking Lot": 1
+   }
+  },
+  "walsh_lot_flat": {
+   "name": "Walsh Boat Landing lots (flat)",
+   "short_label": "$5 / $10 flat",
+   "description": "Legacy City inventory: Upper Walsh Vehicle Lot $5 flat (zone 39005), Lower Walsh Trailer Lot $10 flat (zone 39006). 2025-2026 transactions show $5 and $10 payments (app $5.30/$5.40 and $10.30/$10.40).",
+   "hours_summary": "Legacy inventory: 3AM-10PM Mon-Sun",
+   "color": "#56B4E9",
+   "zone_count": 2,
+   "total_spaces": 0,
+   "locations": {
+    "Walsh Boat Landing (Upper Vehicle Lot)": 1,
+    "Walsh Boat Landing (Lower Trailer Lot)": 1
+   }
+  },
+  "q2_event": {
+   "name": "Q2 Stadium event-day parking",
+   "short_label": "$25 event-day flat",
+   "description": "Paid only on Q2 Stadium event days, 8AM-midnight, Park ATX app only. 2025 app transactions are all $25.30/$25.40 = $25 flat + $0.30/$0.40 app fee. Not stated on the City paid-parking page; verify on posted signs.",
+   "hours_summary": "Q2 Stadium event days 8AM-Midnight",
+   "color": "#882255",
+   "zone_count": 18,
+   "total_spaces": 656,
+   "locations": {
+    "Q2 Stadium": 18
+   }
+  },
+  "silicon_titanium": {
+   "name": "Silicon Dr / Titanium St (Colony Park area)",
+   "short_label": "$5/hr",
+   "description": "Legacy City inventory lists $5.00/Hour for zones 39025/39026. 2025 ParkATX app transactions: $5.40 for ~1 h, $10.40 ~2 h, $15.40 ~3 h (i.e. $5/hr + app fee).",
+   "hours_summary": "Mon-Sun 6AM-Midnight",
+   "color": "#999933",
+   "zone_count": 7,
+   "total_spaces": 338,
+   "locations": {
+    "Silicon Dr / Titanium St": 7
+   }
+  },
+  "unknown": {
+   "name": "Rate not confirmed",
+   "short_label": "Rate unknown",
+   "description": "No rate found in the City datasets for this zone.",
+   "hours_summary": "",
+   "color": "#666666",
+   "zone_count": 1,
+   "total_spaces": 3,
+   "locations": {
+    "State Managed Area": 1
+   }
+  }
+ }
+}
