@@ -32,3 +32,11 @@ Then open `http://localhost:8080`.
 ## GitHub Pages
 
 The site is static files at the repo root. GitHub Actions deploys the `master` branch with `actions/deploy-pages`. Asset and data URLs are relative (`./data/...`) so the map works under the `/park-atx/` project path.
+
+One-time repo setup, which needs admin access:
+
+1. Open **Settings → Pages**.
+2. Set **Source** to **GitHub Actions**.
+3. Re-run the **Deploy GitHub Pages** workflow on `master`.
+
+The default branch can also be switched from `main` to `master` in **Settings → General**.
