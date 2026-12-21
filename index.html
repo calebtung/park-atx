@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12343b">
+  <meta name="description" content="Interactive map of ParkATX paid parking zones and spaces in Austin, Texas, colored by pricing tier with live paid or free status.">
+  <title>ParkATX Paid Parking Map · Austin</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">P</div>
+        <div>
+          <h1>ParkATX</h1>
+          <p>Austin paid parking</p>
+        </div>
+      </div>
+      <div class="stats" id="stats">
+        <div class="stat">
+          <strong id="stat-spaces">—</strong>
+          <span>mapped spaces</span>
+        </div>
+        <div class="stat">
+          <strong id="stat-zones">—</strong>
+          <span>paid zones</span>
+        </div>
+        <div class="stat">
+          <strong id="stat-paid">—</strong>
+          <span>paid now</span>
+        </div>
+        <div class="stat">
+          <strong id="stat-free">—</strong>
+          <span>free now</span>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <time id="austin-clock">Austin time</time>
+        <button type="button" class="icon-btn" id="info-btn" aria-label="About this map">i</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <label class="search">
+        <span class="sr-only">Search parking</span>
+        <input id="search" type="search" placeholder="Search street, zone ID, or area" autocomplete="off" enterkeyhint="search">
+      </label>
+      <div class="chips" role="toolbar" aria-label="Map filters">
+        <button type="button" class="chip" id="free-toggle" aria-pressed="false">Free right now</button>
+        <button type="button" class="chip" id="spaces-toggle" aria-pressed="true">Spaces</button>
+        <button type="button" class="chip" id="areas-toggle" aria-pressed="false">Areas</button>
+        <button type="button" class="chip chip-legend" id="legend-toggle" aria-expanded="true" aria-controls="legend-panel">Legend</button>
+      </div>
+    </div>
+
+    <main class="stage">
+      <div id="map" role="application" aria-label="Map of paid parking in Austin"></div>
+
+      <aside class="legend" id="legend-panel">
+        <div class="legend-head">
+          <h2>Pricing</h2>
+          <button type="button" class="text-btn" id="legend-reset">Show all</button>
+        </div>
+        <p class="legend-note">Tap a rate to show or hide it.</p>
+        <ul id="legend-list"></ul>
+      </aside>
+
+      <div class="map-fabs">
+        <button type="button" class="fab" id="locate-btn" aria-label="Locate me">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5zm8.94 2.5A9 9 0 0 0 13 3.06V1h-2v2.06A9 9 0 0 0 3.06 11H1v2h2.06A9 9 0 0 0 11 20.94V23h2v-2.06A9 9 0 0 0 20.94 13H23v-2h-2.06zM12 19a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg>
+        </button>
+      </div>
+
+      <div class="hover-card" id="hover-card" hidden></div>
+      <div class="toast" id="toast" hidden></div>
+      <div class="loading" id="loading">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading Austin paid parking…</p>
+      </div>
+    </main>
+
+    <section class="sheet" id="detail-sheet" hidden aria-live="polite">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <button type="button" class="sheet-close" id="sheet-close" aria-label="Close details">×</button>
+      <div class="sheet-body" id="sheet-body"></div>
+    </section>
+  </div>
+
+  <div class="modal" id="info-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="info-title">
+      <button type="button" class="sheet-close" id="info-close" aria-label="Close info">×</button>
+      <h2 id="info-title">About ParkATX paid parking</h2>
+      <p>This map shows City of Austin paid parking zones and individual spaces. Colors follow each zone’s pricing tier.</p>
+      <p><strong>Spot counts are total mapped capacity</strong>, not live availability. The City of Austin does not publish a live open-spot occupancy sensor feed, so a zone with 12 spaces means 12 mapped spaces, not 12 open spots.</p>
+      <p><strong>Paid now / Free now</strong> is computed from each zone’s posted hours against current Austin time (<code>America/Chicago</code>). Always check posted signs. Flex and Hybrid zones share the curb with other uses. Q2 Stadium zones are paid on event days only. Zilker lots are paid on weekends and official holidays from the first Saturday of Spring Break through Labor Day.</p>
+      <p>Pay-station credit cards add a $0.50 fee. The Park ATX app adds $0.30 from wallet or $0.40 otherwise. Coins pay the base rate.</p>
+      <p class="modal-foot">Data: City of Austin parking zones, pay areas, and parking spaces, plus published ParkATX rates. Built for <a href="https://calebtung.github.io/park-atx/">calebtung.github.io/park-atx</a>.</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="./js/hours.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
